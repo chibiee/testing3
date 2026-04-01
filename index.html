@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>The Heart Of Our Home | Nathan's Tribute</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@200;300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!---- AUDIO ----->
+    <audio id="bgMusic" src="musics/Kalapastangan.mp3" loop></audio>
+
+    <div id="audio-unlock">
+        <div class="unlock-content">
+            <div id="start-trigger" onclick="runSequence()">
+                <span class="heart-icon">❤️</span>
+                <p>Click to Open Your Website</p>
+            </div>
+
+            <!---- MESSAGE SEQUENCE INTRO ---->
+            <div id="message-sequence" style="display: none;">
+                <p class="seq-text" id="seq1">Hello, Welcome to my website!.</p>
+                <p class="seq-text" id="seq2">Im always open for everyone</p>
+                <p class="seq-text" id="seq3">You can be my friend!</p>
+                <h2 class="seq-text gold-text" id="seq4">DON'T BE</h2>
+                <h1 class="seq-text gold-text" id="seq5">SHY TO</h1>
+                <h1 class="seq-text gold-text" id="seq6">TALK TO ME!:]</h1>
+                <h1 class="seq-text gold-text" id="seq7">I LOVE MAKING FRIENDS!</h1>
+                <h1 class="seq-text gold-text" id="seq8">You'll know things about me here:]</h1>
+                <h1 class="seq-text gold-text" id="seq9">Opening....</h1>
+            </div>
+        </div>
+    </div>
+    
+    <div class="vignette"></div>
+    <div class="dust-particles"></div>
+
+    <!---- HEADER ---->
+   <header class="mom-header">
+    <div class="ornament left"></div>
+
+    <div class="profile-wrap-fixed">
+        <img src="images/profile1.jpg" alt="Nathaniel" class="profile-pic-fixed">
+        <span class="profile-name">Nathaniel Louis L. Severo</span>
+    </div>
+
+    <div class="title-group">
+        <span>A SPECIAL WEBSITE ABOUT</span>
+        <h1>Documentary of nathan's journey</h1>
+    </div>
+    
+    <div class="ornament right"></div>
+</header>
+
+
+    <!---- SIDE BARS ---->
+    <aside class="sidebar-info left">
+        <div class="rotating-text">DON'T • GIVE UP NATHAN • I'M HERE</div>
+    </aside>
+
+    <aside class="sidebar-info right">
+        <div class="rotating-text">ALWAYS KEEP MOVING FORWARD!</div>
+    </aside>
+
+    <!--CARDS-->
+
+    <main class="cinematic-stage" id="stage">
+        
+        <div class="card-entry entry-left">
+            <div class="mom-card" onclick="openMomCard(this)">
+                <div class="card-glass">
+                    <div class="glow-effect"></div>
+                    <div class="card-inner">
+                        <span class="card-tag">01 / Events</span>
+                        <div class="main-icon">📸</div>
+                        <h2>Events</h2>
+                        <p class="preview">Looking back at the beautiful events in your life.</p>
+                        <div class="deep-message">
+                            <div class="line-break"></div>
+                            <div class="photo-grid">
+                                <img src="images/Adventure1.jpg" alt="memory1">
+                                <img src="images/Adventure6.jpg" alt="memory2">
+                                <img src="images/event1.jpg" alt="memory3">
+                                <img src="images/event2.jpg" alt="memory4">
+                                <img src="images/event3.jpg" alt="memory5">
+                            </div>
+                        </div>
+                        <button class="mom-btn">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-entry entry-mid-1">
+            <div class="mom-card" onclick="openMomCard(this)">
+                <div class="card-glass">
+                    <div class="glow-effect"></div>
+                    <div class="card-inner">
+                        <span class="card-tag">02 / Favorite People</span>
+                        <div class="main-icon">❤️</div>
+                        <h2>Grateful Heart</h2>
+                        <p class="preview">Set of important people.</p>
+                        <div class="deep-message">
+                            <div class="line-break"></div>
+                                <div class="photo-grid">
+                                <img src="images/friends1.jpg" alt="memory1">
+                                <img src="images/friends2.jpg" alt="memory2">
+                                <img src="images/friends3.jpg" alt="memory3">
+                                <img src="images/friends4.jpg" alt="memory4">
+                                <img src="images/friends5.jpg" alt="memory5">
+                            </div>
+                        </div>
+                        <button class="mom-btn">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-entry entry-mid-2">
+            <div class="mom-card" onclick="openMomCard(this)">
+                <div class="card-glass">
+                    <div class="glow-effect"></div>
+                    <div class="card-inner">
+                        <span class="card-tag">03 / Adventures</span>
+                        <div class="main-icon">💪</div>
+                        <h2>My adventures</h2>
+                        <p class="preview">The most fun adventures.</p>
+                        <div class="deep-message">
+                            <div class="line-break"></div>
+                                <div class="photo-grid">
+                                <img src="images/Adventure1.jpg" alt="memory1">
+                                <img src="images/Adventure2.jpg" alt="memory2">
+                                <img src="images/Adventure3.jpg" alt="memory3">
+                                <img src="images/Adventure4.jpg" alt="memory4">
+                                <img src="images/Adventure5.jpg" alt="memory5">
+                            </div>
+                        </div>
+                        <button class="mom-btn">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-entry entry-right">
+            <div class="mom-card" onclick="openMomCard(this)">
+                <div class="card-glass">
+                    <div class="glow-effect"></div>
+                    <div class="card-inner">
+                        <span class="card-tag">04 / My achievements</span>
+                        <div class="main-icon">🏆</div>
+                        <h2>Accomplishments</h2>
+                        <p class="preview">My important achievements.</p>
+                        <div class="deep-message">
+                            <div class="line-break"></div>
+                                <div class="photo-grid">
+                                <img src="images/Achievement1.jpg" alt="memory1">
+                                <img src="images/Achievement2.jpg" alt="memory2">
+                                <img src="images/Achievement3.jpg" alt="memory3">
+                                <img src="images/Achievement4.jpg" alt="memory4">
+                                <img src="images/Achievement5.jpg" alt="memory5">
+                            </div>
+                        </div>
+                        <button class="mom-btn">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-entry entry-right">
+            <div class="mom-card" onclick="openMomCard(this)">
+                <div class="card-glass">
+                    <div class="glow-effect"></div>
+                    <div class="card-inner">
+                        <span class="card-tag">05 / my random photos</span>
+                        <div class="main-icon">👤</div>
+                        <h2>My photos</h2>
+                        <p class="preview">just me nothing else.</p>
+                        <div class="deep-message">
+                            <div class="line-break"></div>
+                                <div class="photo-grid">
+                                <img src="images/me1.jpg" alt="memory1">
+                                <img src="images/me2.jpg" alt="memory2">
+                                <img src="images/me3.jpg" alt="memory3">
+                                <img src="images/me4.jpg" alt="memory4">
+                                <img src="images/me5.jpg" alt="memory5">
+                                <img src="images/me6.jpg" alt="memory6">
+                                <img src="images/me7.jpg" alt="memory7">
+                                <img src="images/me8.jpg" alt="memory8">
+                                <img src="images/me9.jpg" alt="memory9">
+                            </div>
+                        </div>
+                        <button class="mom-btn">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        </main>
+
+
+
+
+<!--NEW PAGE-->
+<section class="new-page-section">
+    <div class="section-content">
+        <div class="index-label">CHAPTER 02 / BEYOND THE CARDS</div>
+        
+        <div class="index-grid">
+            <div class="index-box scroll-reveal left">
+                <span class="box-num">05</span>
+                <h3>The Beginning</h3>
+                <p>Our story is the best thing that ever happened to me.</p>
+            </div>
+            <div class="index-box scroll-reveal right">
+                <span class="box-num">06</span>
+                <h3>Future Dreams</h3>
+                <p>I'm working hard for our future, Ma!</p>
+            </div>
+        </div>
+
+        <div class="chapter-extension">
+            
+            <div class="story-block scroll-reveal left">
+                <span class="story-tag">02.1 / THE BEGINNING</span>
+                <h2>My Journey Started Here</h2>
+                <p>
+                    I was once a kid who had no path in life, a kid who just wanted to become a pilot, a kid who wanted to travel the world. 
+                    I told my mom that i wanted to become one but the problem was, the tuition fee was so expensive. 
+                    Then of course i cried because that would be a dream that i can never reach... My mom noticed that i gave up 
+                    she said that she'll find a way for that, i didn't accept what she wanted because i don't even wanna be a burden for her. 
+                    I asked my sister for advice because i was legit lost with my path, she said that its best to try new things and get out of my comfort zone.
+                </p>
+                <p>
+                    Then that made me realize that there are a lot more opportunities outside. Since my cousins chose engineering and my sister chose computer engineering, 
+                    i came up with an idea that i'll choose the IT field. Not only can i become a software engineer if i try harder, i get to enjoy what i'm doing, 
+                    and that's me now :] i'm happy and i can also travel the world because the jobs are flexible. So even though i won't reach my pilot dream, 
+                    i can still travel the whole world and i'm happy for that.
+                </p>
+            </div>
+
+            <div class="story-block scroll-reveal right">
+                <span class="story-tag">02.2 / FUTURE DREAMS</span>
+                <h2>My Dream</h2>
+                <p>
+                    My dream is to travel the whole world with my mom and my sister, I want to show them how beautiful the world is. 
+                    And i will cherish that moment for us as i travel the whole world with them. And also i will try my hardest to improve 
+                    day by day. I also hope that i'll find the one that i'll love forever and the one that will love me too!
+                </p>
+                <p>
+                    Because one of my dreams is also having a happy family, i wanna become a great father someday—a father that would support my children 
+                    no matter what achievement they get in life, and a father that would protect his family no matter what :]. I hope it happens someday.
+                </p>
+            </div>
+
+        </div>
+        </div>
+</section>
+
+<div class="travel-section scroll-reveal">
+    <div class="index-label">FUTURE DESTINATIONS / THE PROMISE</div>
+
+    <div class="travel-hitbox"> 
+        <div class="travel-carousel">
+            
+            <div class="travel-card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner-flip">
+                    <div class="card-front">
+                        <img src="images/japan.jpg" alt="Japan">
+                        <span class="location-tag">JAPAN</span>
+                    </div>
+                    <div class="card-back">
+                        <p>"Japan is one of the countries i wanna visit:]"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="travel-card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner-flip">
+                    <div class="card-front">
+                        <img src="images/Switzerland.jpg" alt="Switzerland">
+                        <span class="location-tag">SWITZERLAND</span>
+                    </div>
+                    <div class="card-back">
+                        <p>I really wanna go to Switzerland because it gives me a peaceful feeling of relaxation</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="travel-card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner-flip">
+                    <div class="card-front">
+                        <img src="images/Paris.jpg" alt="Paris">
+                        <span class="location-tag">PARIS</span>
+                    </div>
+                    <div class="card-back">
+                        <p>Paris is one of my dream countries to visit it gives a romatic vibe!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="travel-card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner-flip">
+                    <div class="card-front">
+                        <img src="images/Thailand.jpg" alt="Thailand">
+                        <span class="location-tag">THAILAND</span>
+                    </div>
+                    <div class="card-back">
+                        <p>I wanna visit thailand to see their culture and their best islands to swim in</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="travel-card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner-flip">
+                    <div class="card-front">
+                        <img src="images/Iceland.jpg" alt="Iceland">
+                        <span class="location-tag">ICELAND</span>
+                    </div>
+                    <div class="card-back">
+                        <p>Iceland is the best spot to see the northern lights, i really wanna see it in person:]</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="travel-card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner-flip">
+                    <div class="card-front">
+                        <img src="images/australia.jpg" alt="australia">
+                        <span class="location-tag">AUSTRALIA</span>
+                    </div>
+                    <div class="card-back">
+                        <p>Australia has one of the best spots that i really wanna visit, like the sidney opera house</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+        <!----- FOOTER ----->
+    <footer class="mom-footer">
+        <div class="footer-label">
+            <p>THE FAMILY I LOVE THE MOST, NATHAN &bull; 2026</p>
+            <span class="up-arrow">↑ Scroll for Memories ↑</span>
+        </div>
+
+        <div class="memory-scroll-container">
+
+            <div class="memory-item">
+                <img src="images/mom4.jpg" alt="Memory 4">
+                <p>"The first photo that reminds me of your endless love for us."</p>
+            </div>
+
+            <div class="memory-item">
+                <img src="images/mom1.jpg" alt="Memory 1">
+                <p>"Thankyou you for always being there for the big moments and events in our family."</p>
+            </div>
+
+            <div class="memory-item">
+                <img src="images/mom3.jpg" alt="Memory 3">
+                <p>"This smile of yours is my favorite thing in the world and your hug that comforts my heart."</p>
+            </div>
+
+            <div class="memory-item">
+                <img src="images/mom2.jpg" alt="Memory 2">
+                <p>"The strength you show every day inspires me to be better and better in the future and my inspiration for my software engineering dream."</p>
+            </div>
+
+            <div class="memory-item">
+                <img src="images/mom5.jpg" alt="Memory 5">
+                <p>"Even in small, quiet moments, you make life beautiful and peaceful."</p>
+            </div>
+
+            <div class="memory-item">
+                <img src="images/mom6.jpg" alt="Memory 6">
+                <p>"I am so lucky to call you my Mom. I cherish this memory and our family."</p>
+            </div>
+
+            <div class="memory-item">
+                <img src="images/mom7.jpg" alt="Memory 7">
+                <p>"Forever and always, you are the heart of our home, and will always be our super mom."</p>
+            </div>
+
+
+            <!--- OITRO MESSAGE --->
+            <div class="final-tribute-side">
+                <div class="ornament-side"></div>
+                <div class="message-wrap">
+                    <h2>Mahal na mahal ko kayo ni ate</h2>
+                    <p>i hope you guys recieve more luck this year!</p>
+                    <p>thankyou for the efforts and the love!</p>
+                    <h2>Thankyou for the sacrifices</h2>
+                    <h3>Im friday, i hope you liked his message for you.</h3>
+                    
+                    <button id="finalTouchBtn" class="mom-btn" style="margin-top: 20px; border-color: var(--mom-rose); color: var(--mom-rose);">
+                        Open Final Message
+                    </button> 
+                </div>
+                <div class="ornament-side"></div>
+            </div>
+
+            <div style="min-height: 100px; width: 100%"></div>
+        </div>
+    </footer>
+
+    <div id="messageOverlay" class="final-overlay">
+        <div class="final-message-content">
+            <div id="finalTextContainer"></div>
+            <button id="finalCloseBtn" class="mom-btn" style="display:none; margin-top: 30px;">Back to Home</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

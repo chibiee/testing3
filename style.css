@@ -1,0 +1,1229 @@
+
+/* =====================================================
+1. THEME VARIABLES SECTION
+===================================================== */
+:root {
+    --mom-rose: #ff8fa3;
+    --mom-gold: #fbc2eb;
+    --glass-white: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --transition-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+    --transition-cinematic: all 1.2s cubic-bezier(0.17, 0.55, 0.55, 1);
+}
+
+/* =====================================================
+2. GLOBAL RESET SECTION
+===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =====================================================
+3. BODY / MAIN BACKGROUND SECTION
+===================================================== */
+body {
+    min-height: 100vh;
+    width: 100vw;
+    background: #0d0d0d;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-bottom: 100px;
+}
+
+body::before {
+    content: "";
+    position: fixed; /* ETO YUNG NAG-LOCK SA IMAGE */
+    inset: 0;
+    background: 
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+        url('images/background.jpg') center/cover no-repeat;
+    z-index: -1;
+    filter: saturate(0.8) blur(1px);
+    transition: 0.8s var(--transition-smooth);
+}
+
+body.card-active::before {
+    filter: saturate(0.8) blur(15px);
+}
+
+/* =====================================================
+4. HEADER UI SECTION - THE FIX
+===================================================== */
+.mom-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(13,13,13,1), transparent);
+    z-index: 2000;
+    padding-top: 20px;
+}
+
+/* ETO YUNG FIX PARA SA MUKHA MO NATHAN */
+.profile-wrap-fixed {
+    position: absolute;
+    top: 50%;
+    left: 40px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 3000;
+}
+
+.profile-pic-fixed {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 2px solid var(--gold-text);
+    object-fit: cover;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    transition: transform 0.4s ease;
+}
+
+.profile-pic-fixed:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+}
+
+.profile-name {
+    margin-top: 10px;
+    color: white;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    white-space: nowrap;
+}
+
+/* Original Header Settings */
+body.start-animations .mom-header {
+    animation: slideDown 1.5s var(--transition-smooth) forwards;
+}
+
+body.card-active .mom-header {
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.title-group {
+    text-align: center;
+}
+
+.title-group span {
+    font-size: 0.6rem;
+    letter-spacing: 5px;
+    opacity: 0.6;
+}
+
+.title-group h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: white;
+}
+
+.ornament {
+    width: 300px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgb(255, 255, 255), transparent);
+}
+
+/* =====================================================
+5. SIDE INFORMATION SECTION
+===================================================== */
+.sidebar-info {
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    width: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1500;
+    pointer-events: none; /* Para hindi sila makaharang sa clicks */
+}
+
+.sidebar-info.left {
+    left: 0;
+    opacity: 0;
+}
+
+.sidebar-info.right {
+    right: 0;
+    opacity: 0;
+}
+
+body.start-animations .sidebar-info.left {
+    animation: slideInLeft 1.5s var(--transition-smooth) forwards 0.4s;
+}
+
+body.start-animations .sidebar-info.right {
+    animation: slideInRight 1.5s var(--transition-smooth) forwards 0.2s;
+}
+
+body.card-active .sidebar-info {
+    opacity: 0.1;
+}
+
+.rotating-text {
+    transform: rotate(-90deg);
+    white-space: nowrap;
+    font-size: 0.7rem;
+    letter-spacing: 6px;
+    opacity: 0.3;
+}
+
+/* =====================================================
+6. MAIN CARD STAGE SECTION
+===================================================== */
+.cinematic-stage {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 0 60px 0; /* Space sa taas para sa header */
+    gap: 30px;
+    perspective: 2000px;
+    position: relative; /* Wag lagyan ng margin-bottom dito */
+    box-sizing: border-box;
+}
+/* =====================================================
+7. CARD CONTAINER SECTION
+===================================================== */
+.mom-card {
+    position: relative;
+    width: 235px;
+    height: 350px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: all 0.6s var(--transition-smooth);
+}
+
+.card-glass {
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: var(--glass-white);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+/* =====================================================
+8. CARD VISUAL EFFECTS SECTION
+===================================================== */
+.glow-effect {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(255, 143, 163, 0.2), transparent 70%);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.mom-card:hover:not(.active) {
+    transform: translateY(-20px) rotateX(10deg);
+    border-color: var(--mom-rose);
+}
+
+.mom-card:hover .glow-effect {
+    opacity: 1;
+}
+
+/* =====================================================
+9. CARD CONTENT SECTION
+===================================================== */
+.card-tag {
+    position: absolute;
+    top: 30px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    opacity: 0.4;
+}
+
+.main-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    transition: 0.5s;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.preview {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    opacity: 0.7;
+}
+
+/* =====================================================
+10. EXPANDABLE MESSAGE SECTION
+===================================================== */
+.deep-message {
+    max-height: 0;
+    opacity: 0;
+    text-align: left;
+    overflow-y: auto;
+    padding-right: 10px;
+    transition: 0.8s var(--transition-smooth);
+}
+
+.deep-message::-webkit-scrollbar {
+    width: 4px;
+}
+
+.deep-message::-webkit-scrollbar-thumb {
+    background: var(--mom-rose);
+    border-radius: 10px;
+}
+
+.deep-message p {
+    font-size: 0.95rem;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.line-break {
+    width: 40px;
+    height: 2px;
+    margin: 20px 0;
+    background: var(--mom-rose);
+}
+
+/* =====================================================
+11. ACTIVE CARD STATE SECTION
+===================================================== */
+.mom-card.active {
+    width: 500px;
+    height: 650px;
+    z-index: 100;
+    cursor: default;
+}
+
+.mom-card.active .card-glass {
+    justify-content: flex-start;
+    padding-top: 60px;
+}
+
+.mom-card.active .deep-message {
+    max-height: 400px;
+    opacity: 1;
+}
+
+.mom-card.active .preview,
+.mom-card.active .mom-btn {
+    display: none;
+}
+
+.mom-card.active .main-icon {
+    transform: scale(1.3) translateY(-10px);
+}
+
+/* =====================================================
+12. GRID DIM EFFECT SECTION
+===================================================== */
+.cinematic-stage.dimmed .card-entry:not(.selected) {
+    filter: blur(10px) grayscale(100%);
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+/* =====================================================
+13. CARD ENTRY ANIMATIONS SECTION
+===================================================== */
+.card-entry {
+    opacity: 0;
+}
+
+body.start-animations .entry-left {
+    animation: entry 1.2s var(--transition-smooth) forwards 0.6s;
+}
+
+body.start-animations .entry-mid-1 {
+    animation: entry 1.2s var(--transition-smooth) forwards 0.8s;
+}
+
+body.start-animations .entry-mid-2 {
+    animation: entry 1.2s var(--transition-smooth) forwards 1s;
+}
+
+body.start-animations .entry-right {
+    animation: entry 1.2s var(--transition-smooth) forwards 1.2s;
+}
+
+
+/* =====================================================
+14. FOOTER SECTION
+===================================================== */
+.mom-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(13, 13, 13, 0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--glass-border);
+    overflow: hidden;
+    z-index: 5000;
+    transition: height 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+    pointer-events: all;
+}
+
+.mom-footer:hover {
+    height: 80vh; /* Pag hover, aakyat siya */
+}
+
+.footer-label {
+    height: 60px;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    color: var(--mom-rose);
+    cursor: pointer;
+}
+
+.up-arrow {
+    font-size: 0.5rem;
+    letter-spacing: 2px;
+    margin-top: 5px;
+    opacity: 0.6;
+    animation: pulse 2s infinite;
+}
+
+.memory-scroll-container {
+    width: 100%;
+    height: calc(600px - 60px);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    overflow-y: scroll;
+}
+
+.memory-item {
+    width: 85%;
+    max-width: 450px;
+    padding: 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+    
+    /* Updated Scroll Reveal logic */
+    opacity: 0; 
+    animation: scrollReveal linear forwards;
+    animation-timeline: view();
+    animation-range: entry 15% cover 40%;
+}
+
+.memory-item:hover {
+    transform: scale(1.05);
+    border-color: var(--mom-rose);
+}
+
+.memory-item img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.memory-item p {
+    font-size: 0.9rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+}
+
+.memory-scroll-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.memory-scroll-container::-webkit-scrollbar-thumb {
+    background: var(--mom-rose);
+    border-radius: 10px;
+}
+
+/* =====================================================
+15. BUTTON SECTION
+===================================================== */
+.mom-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.mom-btn:hover {
+    background: white;
+    color: black;
+}
+
+/* =====================================================
+16. AUDIO SECTION
+===================================================== */
+#audio-unlock {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0d0d0d;
+    z-index: 9999;
+    cursor: pointer;
+    transition: opacity 1.5s ease;
+}
+
+.unlock-content {
+    text-align: center;
+    animation: pulse 2s infinite;
+}
+
+.heart-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+#audio-unlock p {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--mom-rose);
+}
+
+.hidden-overlay {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =====================================================
+17. FINAL TRIBUTE ORNAMENTS SECTION
+===================================================== */
+.final-tribute-side {
+    width: 90%;
+    margin: 40px auto;
+    padding-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.message-wrap {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.message-wrap h2 {
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    color: var(--mom-rose);
+    text-shadow: 0 0 15px rgba(255, 143, 163, 0.4);
+    font-family: 'Playfair Display', serif;
+}
+
+.message-wrap p {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin: 2px 0;
+    opacity: 0.7;
+}
+
+.ornament-side {
+    height: 1px;
+    flex-grow: 1;
+    max-width: 100px;
+    position: relative;
+    background: linear-gradient(to right, transparent, var(--mom-rose));
+}
+
+.final-tribute-side div:last-child {
+    transform: rotate(180deg);
+}
+
+.ornament-side::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 3px;
+    background: var(--mom-rose);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--mom-rose);
+}
+
+/* =====================================================
+18. TEXT SEQUENCE SECTION
+===================================================== */
+.seq-text {
+    opacity: 0;
+    transform: translateY(10px);
+    margin: 15px 0;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 2px;
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.seq-text.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gold-text {
+    font-size: 3rem;
+    letter-spacing: 10px;
+    color: var(--mom-gold);
+    text-shadow: 0 0 20px rgba(251, 194, 235, 0.5);
+}
+
+/* =====================================================
+19. FINAL POP-UP SECTION
+===================================================== */
+.final-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(15px);
+    z-index: 10000;
+}
+
+.final-message-content {
+    text-align: center;
+    padding: 20px;
+    max-width: 80%;
+}
+
+.final-line {
+    font-size: 1.4rem;
+    margin: 15px 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease;
+    font-family: 'Playfair Display', serif;
+    color: white;
+}
+
+.final-line.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.loading-text {
+    color: var(--mom-rose);
+    letter-spacing: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* =====================================================
+20. KEYFRAMES SECTION
+===================================================== */
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes entry {
+    from {
+        opacity: 0;
+        transform: translateY(100px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    50% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+/* Slowly fading in + pop up reveal */
+@keyframes scrollReveal {
+    from {
+        opacity: 0;
+        transform: translateY(80px) scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =====================================================
+21. PHOTO GRID SECTION (UNIFORM + POP REVEAL)
+===================================================== */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 equal columns */
+    grid-gap: 12px;
+    margin-top: 15px;
+    padding-bottom: 20px;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 140px; /* All photos now the same height */
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    
+    /* Internal Scroll Animation (The "Hihi Pop") */
+    view-timeline-name: --cardPhoto;
+    view-timeline-axis: block;
+    animation: photoPop linear forwards;
+    animation-timeline: --cardPhoto;
+    animation-range: entry 5% cover 25%;
+}
+
+@keyframes photoPop {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.photo-grid img:hover {
+    transform: scale(1.05);
+    border-color: var(--mom-rose);
+    z-index: 5;
+}
+/* =====================================================
+   22. FINAL BUG-FREE MOBILE UI (NATHAN'S VERIFIED)
+   ===================================================== */
+@media screen and (max-width: 768px) {
+    /* 1. RESET OVERFLOW - Iwas sa "wiggle" ng screen */
+    html, body {
+        width: 100% !important;
+        overflow-x: hidden !important;
+        position: relative !important;
+    }
+
+    /* 2. UNIVERSAL CENTERING - Papatayin natin lahat ng PC Offsets */
+    section, .cinematic-stage, .new-page-section, .travel-section, .mom-footer {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        min-height: 100dvh !important; /* Dynamic height para sa Safari/Chrome mobile */
+        width: 100vw !important;
+        padding: 50px 20px !important;
+        transform: none !important;
+        margin: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        position: relative !important;
+    }
+
+    /* 3. SMALL UI CARDS - Compact look, hindi dikit-dikit */
+    .card-entry {
+        width: 100% !important;
+        max-width: 300px !important;
+        display: flex !important;
+        justify-content: center !important;
+        margin-bottom: 15px !important;
+        opacity: 1 !important; /* Siguradong lilitaw agad */
+        transform: none !important;
+    }
+
+    .mom-card {
+        width: 270px !important; /* Perfect "Small UI" width */
+        height: 380px !important;
+        margin: 0 auto !important;
+        transform: none !important; /* Alisin ang PC 3D tilt */
+        transition: transform 0.3s ease !important;
+    }
+
+    /* UX: Feedback pag tinap (Active state imbes na Hover) */
+    .mom-card:active {
+        transform: scale(0.96) !important;
+    }
+
+    /* 4. HEADER & PROFILE - Nathan's branding centered */
+    .mom-header {
+        height: auto !important;
+        padding: 25px 15px !important;
+        background: linear-gradient(to bottom, rgba(13,13,13,1), transparent) !important;
+        flex-direction: column !important;
+    }
+
+    .profile-wrap-fixed {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        margin-bottom: 8px;
+    }
+
+    .profile-pic-fixed {
+        width: 55px !important;
+        height: 55px !important;
+        border-width: 1.5px !important;
+    }
+
+    .title-group h1 {
+        font-size: 1.2rem !important;
+        letter-spacing: 2px !important;
+        text-align: center;
+    }
+
+    /* 5. FOOTER FIX - Floating interaction */
+    .mom-footer {
+        position: fixed !important;
+        bottom: 0 !important;
+        height: 60px !important;
+        min-height: 60px !important;
+        z-index: 9999 !important;
+        border-radius: 20px 20px 0 0;
+    }
+
+    /* Mobile Interaction Class */
+    .mom-footer.mobile-open {
+        height: 85dvh !important;
+        padding-top: 20px !important;
+    }
+
+    /* 6. HIDE PC ELEMENTS - Iwas UI Clutter */
+    .sidebar-info, .ornament, .scroll-hint, .vignette, .rotating-text {
+        display: none !important;
+    }
+
+    /* 7. CAROUSEL & PHOTO GRID - Mobile Scale */
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .photo-grid img {
+        height: 120px !important;
+    }
+
+    .travel-hitbox {
+        height: 420px !important;
+        width: 100% !important;
+    }
+
+    .travel-card {
+        width: 240px !important;
+        height: 360px !important;
+    }
+}
+
+/* =====================================================
+23. Container ng bagong section
+===================================================== */
+.new-page-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    padding: 100px 5% 150px;
+    padding-bottom: 150px !important;
+    z-index: 10;
+    box-sizing: border-box;
+}
+
+.section-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+}
+
+.section-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin: 0 auto;
+    max-width: 1200px;
+    text-align: center;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+    margin-top: 10px;
+    color: var(--mom-gold);
+}
+
+.line-gold {
+    width: 80px;
+    height: 2px;
+    background: var(--mom-gold);
+    margin: 20px auto 50px;
+}
+
+/* Grid Layout para sa Index Boxes */
+.index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.index-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    padding: 40px;
+    border-radius: 30px;
+    backdrop-filter: blur(15px);
+    transition: 0.4s;
+}
+
+.index-label {
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    opacity: 0.6;
+    text-align: center;
+}
+
+.index-box:hover {
+    transform: translateY(-10px);
+    border-color: var(--mom-rose);
+    background: rgba(255, 143, 163, 0.1);
+}
+
+.box-num {
+    font-size: 0.8rem;
+    color: var(--mom-rose);
+    letter-spacing: 2px;
+}
+
+/* =====================================================
+24. chapter 2 extention / animations
+===================================================== */
+.chapter-extention {
+    margin-top: 115px;
+    display: flex;
+    flex-direction: column;
+    gap: 135px;
+    padding-bottom: 100px;
+}
+
+.story-block {
+    max-width: 800px;
+    margin: 0;
+    text-align: left;
+}
+
+.story-tag {
+    color: var(--gold-text);
+    font-size: 0.9rem;
+    letter-spacing: 4.5px;
+    display: block;
+    margin-bottom: 18px;
+}
+
+.story-block h2{
+    color: var(--gold-text);
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    color: #fff;
+}
+
+.story-block p {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: rgb(255, 255, 255, 0.8);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* scroll animations text */
+.chapter-extension {
+    padding: 100px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 150px;
+}
+
+.story-block {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.scroll-reveal {
+    opacity: 0;
+    transition: all 1s cubic-bezier(0.17, 0.55, 0.55, 1);
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.scroll-reveal.left {
+    transform: translateX(-65px) translateY(30px);
+}
+
+.scroll-reveal.right {
+    transform: translateX(65px) translateY(30px);
+}
+
+.scroll-reveal.active {
+    opacity: 1 !important;
+    transform: translateX(0) translateY(0) !important;
+    pointer-events: auto;
+}
+
+/* scroll animation for chapter 2 cards */
+
+.index-box.scroll-reveal,
+.story-block.scroll-reveal {
+    opacity: 0;
+    transition: var(--transition-cinematic);
+    will-change: transform, opacity;
+}
+
+.scroll-reveal.left {
+    transform: translateX(-65px);
+}
+
+.scroll-reveal.right {
+    transform: translateX(65px);
+}
+
+.scroll-reveal.active {
+    opacity: 1 !important;
+    transform: translateX(0) translateY(0) !important;
+}
+
+/* =====================================================
+26. CAROUSEL SECTIONN
+===================================================== */
+.travel-section {
+    padding: 80px 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.travel-hitbox {
+    width: 100%;
+    max-width: 900px;
+    height: 550px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 2000px;
+    overflow: hidden; 
+}
+
+.travel-carousel {
+    position: relative;
+    width: 320px;
+    height: 450px;
+    transform-style: preserve-3d;
+}
+
+.travel-card {
+    position: absolute;
+    width: 320px;
+    height: 450px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.5s ease;
+}
+
+
+.travel-card.flipped .card-inner-flip {
+    transform: rotateY(180deg);
+}
+
+.card-inner-flip {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    box-shadow: -15px 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    border: 1px solid var(--mom-gold);
+    overflow: hidden;
+    background: var(--glass-white);
+    backdrop-filter: blur(10px);
+}
+
+.card-front img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+}
+
+.location-tag {
+    position: absolute;
+    bottom: 20px;
+    width: 90%;
+    left: 5%;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    padding: 12px 0;
+    font-weight: 600;
+    color: var(--mom-gold);
+    z-index: 10;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    transform: translateZ(20px); 
+    display: block !important;
+}
+
+.card-front {
+    transform-style: preserve-3d;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(74, 186, 194, 0.747), rgba(24, 51, 102, 0.98));
+    color: var(--mom-gold);
+    text-align: center;
+}
+
+/* =====================================================
+27. SCROLL INDICATOR
+===================================================== */
+.scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.start-animations .scroll-hint {
+    animation: fadeIn 1s ease forwards 2.5s; /* Delay para tapos muna cards */
+}
+
+.arrow-down {
+    width: 15px;
+    height: 15px;
+    border-bottom: 2px solid var(--mom-rose);
+    border-right: 2px solid var(--mom-rose);
+    transform: rotate(45deg);
+    animation: bounceArrow 2s infinite;
+}
+
+@keyframes bounceArrow {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0) rotate(45deg);
+    }
+
+    40% {
+        transform: translateY(-10px) rotate(45deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
